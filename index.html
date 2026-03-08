@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rahul's Question ❤️</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background-image:url("radha-krishna.jpg");
+background-size:cover;
+background-position:center;
+background-repeat:no-repeat;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+}
+
+/* Glass card */
+
+.card{
+background:rgba(0,0,0,0.45);
+backdrop-filter:blur(10px);
+padding:40px;
+border-radius:20px;
+text-align:center;
+color:white;
+box-shadow:0 10px 40px rgba(0,0,0,0.5);
+max-width:600px;
+}
+
+h1{
+font-size:40px;
+text-shadow:3px 3px 10px black;
+}
+
+h2{
+text-shadow:2px 2px 8px black;
+}
+
+button{
+padding:14px 30px;
+font-size:18px;
+border:none;
+border-radius:10px;
+margin:10px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+#startBtn{
+background:#ff66b2;
+color:white;
+}
+
+#yes{
+background:#28a745;
+color:white;
+}
+
+#no{
+background:#ff4d4d;
+color:white;
+position:absolute;
+}
+
+#plead{
+display:none;
+background:#ff66b2;
+color:white;
+}
+
+#result{
+margin-top:20px;
+font-size:28px;
+}
+
+/* Floating hearts */
+
+.heart{
+position:fixed;
+bottom:-20px;
+font-size:24px;
+animation:float 6s linear infinite;
+}
+
+@keyframes explode{
+0%{
+transform:scale(0);
+opacity:1;
+}
+100%{
+transform:scale(3);
+opacity:0;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<!-- Intro Screen -->
+
+<div id="intro">
+
+<h1>Hey my beautiful girl ❤️</h1>
+
+<h2>I have something to ask you...</h2>
+
+<button id="startBtn" onclick="startQuestion()">Start</button>
+
+</div>
+
+<!-- Love Letter -->
+
+<div id="letter" style="display:none">
+
+<h1 id="letterText"></h1>
+
+<button id="startBtn" onclick="showQuestion()">Continue ❤️</button>
+
+</div>
+
+<!-- Question -->
+
+<div id="question" style="display:none">
+
+<h1> Will you be my Valentine? ❤️</h1>
+
+<h2>(Choose wisely)</h2>
+
+<button id="yes" onclick="yesClicked()">Yes ❤️</button>
+
+<button id="no" onmouseover="moveNo()">No 🙈</button>
+
+<br>
+
+<button id="plead"></button>
+
+</div>
+
+<!-- Result -->
+
+<div id="result"></div>
+
+</div>
+
+<script>
+
+const messages=[
+"Maa don't say no 😭",
+"Maa say yes please 🥺",
+"please maa pleaaach 🥺",
+"I will cry 😭",
+"Say yes naa ❤️"
+]
+
+/* typing animation */
+
+function typeText(text,element,speed){
+
+let i=0
+
+function typing(){
+if(i<text.length){
+element.innerHTML+=text.charAt(i)
+i++
+setTimeout(typing,speed)
+}
+}
+
+typing()
+
+}
+
+/* intro -> love letter */
+
+function startQuestion(){
+
+document.getElementById("intro").style.display="none"
+document.getElementById("letter").style.display="block"
+
+typeText(
+"Before you answer... I just want you to know that you make my world brighter every day ❤️",
+document.getElementById("letterText"),
+40
+)
+
+}
+
+/* show question */
+
+function showQuestion(){
+
+document.getElementById("letter").style.display="none"
+document.getElementById("question").style.display="block"
+
+}
+
+/* move no button */
+
+function moveNo(){
+
+let no = document.getElementById("no")
+let card = document.querySelector(".card")
+
+let cardRect = card.getBoundingClientRect()
+
+let maxX = cardRect.width - no.offsetWidth
+let maxY = cardRect.height - no.offsetHeight
+
+let randomX = Math.random() * maxX
+let randomY = Math.random() * maxY
+
+no.style.position = "absolute"
+no.style.left = randomX + "px"
+no.style.top = randomY + "px"
+
+let plead = document.getElementById("plead")
+
+plead.style.display="inline-block"
+plead.innerText = messages[Math.floor(Math.random()*messages.length)]
+
+}
+
+/* heart explosion */
+
+function heartExplosion(){
+
+for(let i=0;i<200;i++){
+
+let heart=document.createElement("div")
+
+heart.innerHTML="❤️"
+
+heart.style.position="fixed"
+heart.style.left=Math.random()*100+"vw"
+heart.style.top=Math.random()*100+"vh"
+
+heart.style.fontSize=(Math.random()*25+20)+"px"
+
+heart.style.animation="explode 1.5s ease-out forwards"
+
+document.body.appendChild(heart)
+
+setTimeout(()=>{
+heart.remove()
+},1500)
+
+}
+
+}
+
+/* yes clicked */
+
+function yesClicked(){
+
+document.getElementById("question").style.display="none"
+
+heartExplosion()
+
+document.getElementById("result").innerHTML=`
+
+<h1>YaY ❤️😘</h1>
+<h1>Best Decision Ever ❤️</h1>
+
+<img src="dudu-bubu-hug.gif" width="280">
+
+<h2 id="typing"></h2>
+
+`
+
+setTimeout(()=>{
+
+typeText(
+"Welcome... Future Mrs Rahul Confirmed 💍",
+document.getElementById("typing"),
+70
+)
+
+},1200)
+
+}
+
+/* floating hearts */
+
+function createHearts(){
+
+setInterval(()=>{
+
+let heart=document.createElement("div")
+
+heart.className="heart"
+heart.innerHTML="❤️"
+
+heart.style.left=Math.random()*100+"vw"
+heart.style.fontSize=(Math.random()*20+20)+"px"
+
+document.body.appendChild(heart)
+
+setTimeout(()=>heart.remove(),6000)
+
+},300)
+
+}
+
+createHearts()
+
+</script>
+
+</body>
+</html>
